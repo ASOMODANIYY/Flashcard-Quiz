@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Flashcard Quiz</h1>
+            <nav>
+                <button onclick="showView('quiz')">Quiz Mode</button>
+                <button onclick="showView('manage')">Manage Deck</button>
+            </nav>
+        </header>
+
+        <section id="quiz-view">
+            <div class="card-container" id="card-container" onclick="this.classList.toggle('flipped')">
+                <div class="card">
+                    <div class="front">
+                        <p id="card-question">Click 'Manage' to add your first card!</p>
+                        <small>Click to flip</small>
+                    </div>
+                    <div class="back">
+                        <p id="card-answer">The answer will appear here.</p>
+                        <small>Click to flip back</small>
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="prev-btn">Previous</button>
+                <span id="card-index">0 / 0</span>
+                <button id="next-btn">Next</button>
+            </div>
+        </section>
+
+        <section id="manage-view" class="hidden">
+            <div class="editor">
+                <h3>Add New Card</h3>
+                <input type="text" id="new-question" placeholder="Enter Question">
+                <input type="text" id="new-answer" placeholder="Enter Answer">
+                <button onclick="addCard()">Add Card</button>
+            </div>
+            <div id="deck-list">
+                </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
